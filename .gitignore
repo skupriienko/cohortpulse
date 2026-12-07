@@ -6,3 +6,11 @@ __pycache__/
 .ruff_cache/
 dist/
 build/
+
+# Standardized Python / Rust / Test ignores
+.hypothesis/
+target/
+rust/target/
+.coverage
+*.so
+.env

@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/predictive-cohort-funnel-autopilot/security/advisories/new).
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/cohortpulse/security/advisories/new).
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 

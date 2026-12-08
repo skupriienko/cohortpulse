@@ -1,13 +1,13 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 TOKQOR Systems (`predictive-cohort-funnel-autopilot`). All rights reserved.**
+**Copyright (c) 2026 TOKQOR Systems (`cohortpulse`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page for enterprise automation.
 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
 
 The following core components remain permanently free and open-source under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)):
-- Local CLI commands (`predictive-cohort-funnel-autopilot rfm-cohort`, `influence-path`, `gracian-mirror`, `growth-audit`)
+- Local CLI commands (`cohortpulse rfm-cohort`, `influence-path`, `gracian-mirror`, `growth-audit`)
 - Deterministic RFM/LTV/churn modeling, influence path planning, and audience framing engines
 
 ## 2. Common Paper Software License Agreement (v1.0) — Commercial Tiers

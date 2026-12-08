@@ -1,4 +1,4 @@
-"""CLI entrypoint for predictive-cohort-funnel-autopilot."""
+"""CLI entrypoint for cohortpulse."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,7 @@ def _read_text(path: str) -> str:
 def build_parser() -> argparse.ArgumentParser:
     """Build CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="predictive-cohort-funnel-autopilot",
+        prog="cohortpulse",
         description="RFM/Churn/LTV Cohort Modeler, Influence Strategist, and Gracian's Mirror.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

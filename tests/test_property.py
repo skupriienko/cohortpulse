@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import random
 
-from predictive_cohort_funnel_autopilot import (
+from cohortpulse import (
     CustomerRecord,
     InfluenceEdge,
     StakeholderNode,

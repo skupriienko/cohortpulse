@@ -1,4 +1,4 @@
-"""predictive-cohort-funnel-autopilot: RFM/LTV, Influence Strategist, Gracian's Mirror."""
+"""cohortpulse: RFM/LTV, Influence Strategist, Gracian's Mirror."""
 from __future__ import annotations
 
 from .cohort import (
@@ -25,3 +25,5 @@ __all__ = [
     "run_growth_audit",
     "simulate_gracian_mirror",
 ]
+
+__version__ = "0.1.1"

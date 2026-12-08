@@ -1,68 +1,105 @@
-# Predictive Cohort Funnel Autopilot
+# cohortpulse
 
-No-code predictive RFM/churn/LTV cohort modeler, multi-hop stakeholder influence strategist, and Gracian framing simulator.
+![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/cohortpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/cohortpulse/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-[![CI](https://github.com/skupriienko/predictive-cohort-funnel-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/predictive-cohort-funnel-autopilot/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Growth and B2B revenue teams need transparent, deterministic cohort economics and stakeholder alignment before running expensive campaigns. `predictive-cohort-funnel-autopilot` computes RFM segmentation, survival-curve churn, and LTV from CSV/JSON, plans multi-hop influence paths across stakeholder graphs, and simulates audience objections and framing strategies.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `cohort.py` | Deterministic RFM, survival/churn, and LTV cohort modeling on CSV/JSON |
-| `influence.py` | Multi-hop stakeholder persuasion path planner (`plan_influence_path`) |
-| `gracian.py` | Audience objection and framing simulator |
-| `engine.py` | Unified growth and framing audit pipeline (`run_growth_audit`) |
-| `cli.py` | CLI with `rfm-cohort`, `influence-path`, `gracian-mirror`, and `growth-audit` |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
+Early-stage B2B teams need fast churn/LTV modeling, stakeholder persuasion paths, and pitch objection checks without provisioning heavy ML pipelines. `cohortpulse` delivers zero-dependency Weibull RFM/LTV cohort scoring, multi-hop influence path planning, and Gracian persona objection simulation.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/predictive-cohort-funnel-autopilot.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-```bash
-python -m predictive_cohort_funnel_autopilot.cli rfm-cohort --input customers.csv
-python -m predictive_cohort_funnel_autopilot.cli influence-path --input stakeholders.json --source champion --target cfo
-python -m predictive_cohort_funnel_autopilot.cli gracian-mirror --input pitch.json
-python -m predictive_cohort_funnel_autopilot.cli growth-audit --input bundle.json
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from predictive_cohort_funnel_autopilot import (
+"""Quickstart example for cohortpulse."""
+from cohortpulse import (
+    CustomerRecord,
+    InfluenceEdge,
+    StakeholderNode,
     analyze_cohorts,
     plan_influence_path,
-    run_growth_audit,
+    simulate_gracian_mirror,
 )
 
-# Analyze customer records parsed from CSV or JSON
-# cohort_summary = analyze_cohorts(records)
+
+def main() -> None:
+    cohorts = analyze_cohorts([
+        CustomerRecord(customer_id="c1", recency_days=5.0, frequency=12, monetary=500.0, cohort="q4"),
+        CustomerRecord(customer_id="c2", recency_days=180.0, frequency=1, monetary=40.0, cohort="q4"),
+    ])
+    assert cohorts
+
+    path = plan_influence_path(
+        nodes=[StakeholderNode("champion", receptivity=0.9), StakeholderNode("cfo", receptivity=0.5)],
+        edges=[InfluenceEdge("champion", "cfo", trust_weight=0.8)],
+        source_id="champion",
+        target_id="cfo",
+    )
+    assert path
+
+    mirror = simulate_gracian_mirror("Our tool cuts cloud spend by 30% in 14 days.", persona="cfo")
+    assert mirror
+    print("cohortpulse quickstart passed:", list(cohorts.keys()))
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-`predictive-cohort-funnel-autopilot` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `analyze_rfm_cohort`, `plan_influence_path`, `simulate_gracian_mirror`, `run_growth_audit`, `check_license_status`.
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+cohortpulse --help
+```
+
+Available subcommands: `rfm-cohort`, `influence-path`, `gracian-mirror`, `growth-audit`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "predictive-cohort-funnel-autopilot": {
-      "command": "predictive-cohort-funnel-autopilot-mcp",
+    "cohortpulse": {
+      "command": "cohortpulse-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `cohort.py` — Weibull RFM/churn/LTV cohort modeler (`analyze_cohorts`, `parse_customers_csv`, `parse_customers_json`).
+- `influence.py` — Multi-hop stakeholder influence path planner (`plan_influence_path`).
+- `gracian.py` — Audience objection and framing simulator (`simulate_gracian_mirror`).
+- `engine.py` — Integrated growth audit (`run_growth_audit`).
+
+### Verification
+
+```bash
+pytest -q
+```
+
+## When NOT to Use
+
+Do not use `cohortpulse` for petabyte-scale data-warehouse ETL or real-time ad-bidding.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **Apache-2.0** (see [LICENSE](LICENSE)).
-
-- **Community Seed Tier:** Free for individuals, open-source projects, and organizations with `<200 employees` and `<$10M` annual revenue.
-- **Commercial & Enterprise SLA:** Organizations exceeding those thresholds or requiring priority support, custom integrations, or compliance SLAs should review [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

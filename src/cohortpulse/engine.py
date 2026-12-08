@@ -1,4 +1,4 @@
-"""Unified B2B growth and framing pipeline for predictive-cohort-funnel-autopilot."""
+"""Unified B2B growth and framing pipeline for cohortpulse."""
 from __future__ import annotations
 
 from typing import Any
@@ -60,7 +60,7 @@ def run_growth_audit(bundle: dict[str, Any]) -> dict[str, Any]:
 def check_license_status() -> dict[str, str]:
     """Return Open-Core Apache-2.0 license metadata."""
     return {
-        "package": "predictive-cohort-funnel-autopilot",
+        "package": "cohortpulse",
         "license": "Apache-2.0",
         "model": "open-core",
         "community_grant": "free for <200 employees and <$10M revenue",

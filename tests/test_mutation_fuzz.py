@@ -1,9 +1,9 @@
-"""Mutation, boundary, and fuzz tests for predictive-cohort-funnel-autopilot."""
+"""Mutation, boundary, and fuzz tests for cohortpulse."""
 from __future__ import annotations
 
 import random
 
-from predictive_cohort_funnel_autopilot import (
+from cohortpulse import (
     CustomerRecord,
     InfluenceEdge,
     StakeholderNode,

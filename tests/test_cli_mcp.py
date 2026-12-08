@@ -5,8 +5,8 @@ import io
 import json
 from pathlib import Path
 
-from predictive_cohort_funnel_autopilot.cli import main as cli_main
-from predictive_cohort_funnel_autopilot.mcp_server import (
+from cohortpulse.cli import main as cli_main
+from cohortpulse.mcp_server import (
     MAX_STDIN_LINE_BYTES,
     PROTOCOL_VERSION,
     serve_stdio,

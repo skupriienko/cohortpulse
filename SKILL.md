@@ -1,9 +1,9 @@
 ---
-name: predictive-cohort-funnel-autopilot
+name: cohortpulse
 description: Open-Core Apache-2.0 Predictive RFM/Churn/LTV Cohort Modeler, Multi-Hop Stakeholder Influence Strategist, and Gracian Audience Objection & Framing Simulator.
 ---
 
-# predictive-cohort-funnel-autopilot
+# cohortpulse
 
 Run deterministic RFM, churn, and LTV cohort modeling on CSV/JSON, plan multi-hop stakeholder persuasion paths, and simulate audience objections and framing adjustments with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Run deterministic RFM, churn, and LTV cohort modeling on CSV/JSON, plan multi-ho
 
 ```bash
 # Score RFM, churn risk, and LTV across customer cohorts (CSV or JSON)
-predictive-cohort-funnel-autopilot rfm-cohort --horizon-months 12 --input customers.csv
+cohortpulse rfm-cohort --horizon-months 12 --input customers.csv
 
 # Plan highest-reliability multi-hop stakeholder persuasion path
-predictive-cohort-funnel-autopilot influence-path --source ae --target cfo --input graph.json
+cohortpulse influence-path --source ae --target cfo --input graph.json
 
 # Simulate persona objections and reframing suggestions
-predictive-cohort-funnel-autopilot gracian-mirror --persona cfo --input pitch.txt
+cohortpulse gracian-mirror --persona cfo --input pitch.txt
 
 # Run integrated B2B growth & framing audit
-predictive-cohort-funnel-autopilot growth-audit --input bundle.json
+cohortpulse growth-audit --input bundle.json
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-predictive-cohort-funnel-autopilot-mcp
+cohortpulse-mcp
 ```
 
 ## Consolidated Capabilities

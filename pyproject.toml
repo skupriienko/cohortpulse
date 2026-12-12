@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cohortpulse"
-version = "0.1.1"
+version = "0.1.2"
 description = "Predict customer churn and align B2B stakeholder persuasion without external ML stacks using Weibull RFM/LTV cohort modeling, multi-hop influence path planning, and Gracian objection simulation."
 readme = "README.md"
 license = "Apache-2.0"
@@ -56,3 +56,6 @@ warn_unused_configs = true
 [tool.mutmut]
 paths_to_mutate = ["src/cohortpulse"]
 tests_dir = ["tests"]
+
+[tool.setuptools.package-data]
+cohortpulse = ["py.typed"]

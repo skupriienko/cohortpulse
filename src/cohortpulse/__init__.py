@@ -1,4 +1,5 @@
 """cohortpulse: RFM/LTV, Influence Strategist, Gracian's Mirror."""
+
 from __future__ import annotations
 
 from .cohort import (

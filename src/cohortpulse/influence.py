@@ -1,4 +1,5 @@
 """Multi-hop stakeholder persuasion path planner (#210 Influence Strategist)."""
+
 from __future__ import annotations
 
 import heapq

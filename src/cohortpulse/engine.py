@@ -1,4 +1,5 @@
 """Unified B2B growth and framing pipeline for cohortpulse."""
+
 from __future__ import annotations
 
 from typing import Any

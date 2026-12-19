@@ -1,4 +1,5 @@
 """Property-based invariant tests for cohort, influence, and Gracian modules."""
+
 from __future__ import annotations
 
 import math

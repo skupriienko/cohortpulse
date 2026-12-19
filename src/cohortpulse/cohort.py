@@ -1,4 +1,5 @@
 """Deterministic RFM, survival/churn, and LTV cohort modeling on CSV/JSON."""
+
 from __future__ import annotations
 
 import csv

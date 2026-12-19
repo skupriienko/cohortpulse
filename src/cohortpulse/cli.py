@@ -1,4 +1,5 @@
 """CLI entrypoint for cohortpulse."""
+
 from __future__ import annotations
 
 import argparse

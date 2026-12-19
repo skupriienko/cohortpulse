@@ -1,4 +1,5 @@
 """Unit tests for RFM/LTV cohorts, Influence Strategist, and Gracian's Mirror."""
+
 from __future__ import annotations
 
 import math
